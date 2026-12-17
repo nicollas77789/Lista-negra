@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LISTA NEGRA — Super Sus</title>
+  <style>
+    :root {
+      --bg-primary: #0b0d10;
+      --bg-secondary: #12151a;
+      --bg-elevated: #181c23;
+      --border-color: #252a33;
+      --text-primary: #f1f3f5;
+      --text-secondary: #9aa0a6;
+      --text-muted: #6b7280;
+      --accent-red: #dc2626;
+      --accent-red-hover: #b91c1c;
+      --accent-red-soft: rgba(220, 38, 38, 0.14);
+      --accent-red-border: rgba(220, 38, 38, 0.35);
+      --status-green: #16a34a;
+      --status-green-soft: rgba(22, 163, 74, 0.14);
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* TELA DE SENHA */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1c1012 0%, var(--bg-primary) 58%);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-red);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .auth-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
+      border: 1px solid var(--accent-red-border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .auth-card h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .auth-card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 11px 13px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 3px var(--accent-red-soft);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, opacity 0.2s;
+      font-family: var(--font-sans);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-red-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: #3d4452;
+      background: #1f242d;
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      color: #f87171;
+      border-color: var(--accent-red-border);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--accent-red-soft);
+    }
+
+    .btn-edit-outline {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border-color);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-edit-outline:hover:not(:disabled) {
+      color: var(--text-primary);
+      border-color: #4b5563;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 14px;
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .alert-error {
+      background: var(--accent-red-soft);
+      border-color: var(--accent-red-border);
+      color: #fca5a5;
+    }
+
+    .alert-success {
+      background: var(--status-green-soft);
+      border-color: rgba(22, 163, 74, 0.35);
+      color: #86efac;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-bar {
+      width: 9px;
+      height: 28px;
+      background: var(--accent-red);
+      border-radius: 2px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .mode-badge.advanced {
+      color: #fca5a5;
+      border-color: var(--accent-red-border);
+      background: var(--accent-red-soft);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+    }
+
+    .stat-value.red {
+      color: var(--accent-red);
+    }
+
+    /* PANELS */
+    .panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* PESQUISA */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-row input {
+      flex: 1;
+      min-width: 210px;
+      font-family: var(--font-mono);
+    }
+
+    .search-box {
+      margin-top: 14px;
+      padding: 15px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    .search-box.found {
+      border-color: var(--accent-red-border);
+      background: var(--accent-red-soft);
+    }
+
+    .search-box.not-found {
+      border-color: rgba(22, 163, 74, 0.35);
+      background: var(--status-green-soft);
+      color: #86efac;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .result-field span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .result-field strong {
+      font-size: 15px;
+      word-break: break-word;
+    }
+
+    /* FORMULÁRIO ADMIN */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .form-span-full {
+      grid-column: 1 / -1;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .json-sync-bar {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .json-sync-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .gh-token-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .gh-token-row input {
+      flex: 1;
+      min-width: 220px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 8px 11px;
+    }
+
+    /* TABELA */
+    .table-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .table-controls input {
+      width: 230px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .table-controls select {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+      font-size: 14px;
+    }
+
+    thead {
+      background: var(--bg-elevated);
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mono-id {
+      font-family: var(--font-mono);
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
+    .actions-cell {
+      display: flex;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .table-controls input {
+        width: 100%;
+      }
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE ACESSO POR SENHA -->
+  <main id="loginScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-tag">Super Sus</div>
+      <h1>LISTA NEGRA</h1>
+      <p>Consulta e registro de jogadores banidos permanentemente.</p>
+
+      <div id="loginError" class="alert alert-error hidden"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="passwordInput">Senha de Acesso</label>
+          <input
+            type="password"
+            id="passwordInput"
+            placeholder="Digite a senha"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div id="dashboardScreen" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-bar"></div>
+          <div>
+            <div class="brand-title">LISTA NEGRA</div>
+            <div class="brand-sub">Registro Oficial — Super Sus</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="modeBadge" class="mode-badge">Modo Leitura</span>
+          <button type="button" id="reloadJsonBtn" class="btn btn-secondary">Atualizar JSON</button>
+          <button type="button" id="logoutBtn" class="btn btn-secondary">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- RESUMO -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total de Jogadores Banidos</div>
+          <div id="totalBanned" class="stat-value red">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Modo Ativo</div>
+          <div id="activeModeText" class="stat-value" style="font-size: 20px; padding-top: 8px; font-family: var(--font-sans);">
+            Modo Leitura
+          </div>
+        </div>
+      </section>
+
+      <!-- PESQUISA POR ID -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Pesquisar Jogador por ID</h2>
+        </div>
+        <form id="searchForm" class="search-row">
+          <input
+            type="text"
+            id="searchIdInput"
+            placeholder="Digite o ID do jogador no Super Sus"
+          />
+          <button type="submit" class="btn btn-primary">Pesquisar</button>
+          <button type="button" id="clearSearchBtn" class="btn btn-secondary">Limpar</button>
+        </form>
+        <div id="searchResult" class="hidden"></div>
+      </section>
+
+      <!-- CADASTRO / EDIÇÃO (SOMENTE MODO AVANÇADO) -->
+      <section id="adminSection" class="panel hidden">
+        <div class="panel-header">
+          <h2 id="adminFormTitle" class="panel-title">Adicionar Banimento</h2>
+        </div>
+
+        <div id="adminAlert" class="alert hidden"></div>
+
+        <form id="banForm">
+          <input type="hidden" id="editingId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="playerIdInput">ID do Jogador</label>
+              <input type="text" id="playerIdInput" placeholder="Ex: 10492831" required />
+            </div>
+            <div class="form-group">
+              <label for="playerNameInput">Nome do Jogador</label>
+              <input type="text" id="playerNameInput" placeholder="Nome no jogo" required />
+            </div>
+            <div class="form-group">
+              <label for="banDateInput">Data do Registro</label>
+              <input type="date" id="banDateInput" required />
+            </div>
+            <div class="form-group form-span-full">
+              <label for="reasonInput">Motivo do Banimento</label>
+              <textarea id="reasonInput" placeholder="Descreva o motivo do banimento permanente" required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancelar Edição</button>
+            <button type="submit" id="submitBanBtn" class="btn btn-primary">Salvar Registro</button>
+          </div>
+        </form>
+
+        <!-- CONTROLE DO ARQUIVO JSON SEPARADO -->
+        <div class="json-sync-bar">
+          <div class="json-sync-hint">
+            Armazenamento em <code>blacklist.json</code>. Baixe o arquivo atualizado ou salve direto no GitHub.
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="downloadJsonBtn" class="btn btn-secondary">Baixar blacklist.json</button>
+            <button type="button" id="pushGithubBtn" class="btn btn-primary">Salvar no GitHub</button>
+          </div>
+
+          <div class="gh-token-row">
+            <input
+              type="password"
+              id="ghTokenInput"
+              placeholder="GitHub Token (opcional — apenas para gravar direto no blacklist.json)"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTÓRICO COMPLETO -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Histórico de Banimentos</h2>
+          <div class="table-controls">
+            <input type="text" id="historyFilterInput" placeholder="Buscar por ID, nome ou motivo..." />
+            <select id="historySortSelect" aria-label="Ordenar histórico">
+              <option value="date_desc">Data: mais recentes</option>
+              <option value="date_asc">Data: mais antigos</option>
+              <option value="name_asc">Nome (A-Z)</option>
+              <option value="id_asc">ID (crescente)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Motivo</th>
+                <th>Data</th>
+                <th id="actionsTh" class="hidden">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="historyTbody">
+              <tr>
+                <td colspan="5" class="empty-state">Carregando histórico...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Configuração pública do repositório para leitura/gravação do blacklist.json
+    const GH_CONFIG = {
+      owner: "SEU_USUARIO_GITHUB",
+      repo: "SEU_REPOSITORIO",
+      branch: "main",
+      path: "blacklist.json"
+    };
+
+    // Hashes SHA-256 das senhas ("0000" -> leitura, "1864" -> avançado)
+    const HASH_LEITURA = "9af15b336e6a9619928537df30b2e6a2376569fcf9d7e773eccede65606529a0";
+    const HASH_AVANCADO = "56d3c674f0e818c3db2a0d3877a8c90f324610c540328a7b4f1b241566a3f079";
+
+    const STORAGE_CACHE_KEY = "lista_negra_super_sus_cache_v1";
+
+    let currentMode = null; // "read" | "advanced"
+    let records = [];
+
+    // Elementos DOM
+    const loginScreen = document.getElementById("loginScreen");
+    const dashboardScreen = document.getElementById("dashboardScreen");
+    const loginForm = document.getElementById("loginForm");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginError = document.getElementById("loginError");
+
+    const modeBadge = document.getElementById("modeBadge");
+    const activeModeText = document.getElementById("activeModeText");
+    const totalBanned = document.getElementById("totalBanned");
+    const reloadJsonBtn = document.getElementById("reloadJsonBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const searchForm = document.getElementById("searchForm");
+    const searchIdInput = document.getElementById("searchIdInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const searchResult = document.getElementById("searchResult");
+
+    const adminSection = document.getElementById("adminSection");
+    const actionsTh = document.getElementById("actionsTh");
+    const adminFormTitle = document.getElementById("adminFormTitle");
+    const adminAlert = document.getEl
