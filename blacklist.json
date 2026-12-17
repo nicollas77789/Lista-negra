@@ -1,0 +1,11 @@
+{
+  "records": [
+    {
+      "id": "ban-1700000000001",
+      "player_id": "10492831",
+      "player_name": "JogadorExemplo",
+      "reason": "Uso de cheat / mod menu em partida ranqueada",
+      "ban_date": "2026-12-10"
+    }
+  ]
+}
